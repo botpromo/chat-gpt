@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ChatGPT Big / Small</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,Helvetica,sans-serif}
+body{min-height:100vh;background:#0f172a;color:#e5e7eb;display:flex;justify-content:center}
+.app{width:100%;max-width:420px;display:flex;flex-direction:column}
+.header{background:#111827;padding:16px;text-align:center;font-weight:800;font-size:20px;border-bottom:1px solid #1f2937}
+.chat{flex:1;padding:16px;overflow-y:auto}
+.msg{background:#1f2937;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+.msg.user{background:#2563eb;align-self:flex-end}
+.msg.bot{background:#1f2937;align-self:flex-start}
+.periods{padding:12px;border-top:1px solid #1f2937;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.periods button{padding:10px;border:none;border-radius:10px;background:#020617;color:#e5e7eb;font-weight:700;cursor:pointer}
+.periods button:hover{background:#111827}
+.result{margin-top:6px;font-weight:800}
+.big{color:#22c55e}
+.small{color:#f97316}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">ChatGPT Wingo Version</div>  <div id="chat" class="chat">
+    <div class="msg bot">Period number dabao, mai Big ya Small bataunga.</div>
+  </div>  <div class="periods" style="grid-template-columns:1fr;gap:10px">
+  <input id="periodInput" maxlength="3" inputmode="numeric" placeholder="Enter 3-digit period" style="padding:12px;border-radius:10px;border:1px solid #1f2937;background:#020617;color:#e5e7eb;font-weight:700" />
+  <button id="checkBtn" style="padding:12px;border:none;border-radius:10px;background:#020617;color:#e5e7eb;font-weight:700;cursor:pointer">Check Result</button>
+</div>
+</div><script>
+const chat = document.getElementById('chat');
+const periodsBox = document.getElementById('periods');
+
+// create period buttons
+document.getElementById('checkBtn').onclick=function(){
+  const val=document.getElementById('periodInput').value.trim();
+  if(!/^\d{3}$/.test(val)) return;
+  predict(val);
+};
+
+function predict(period){
+  const userMsg=document.createElement('div');
+  userMsg.className='msg user';
+  userMsg.textContent=`Period ${period}`;
+  chat.appendChild(userMsg);
+
+  const res=Math.random()>0.5?'BIG':'SMALL';
+
+  const botMsg=document.createElement('div');
+  botMsg.className='msg bot';
+  botMsg.innerHTML=`Result: <span class="result ${res==='BIG'?'big':'small'}">${res}</span>`;
+  chat.appendChild(botMsg);
+
+  chat.scrollTop=chat.scrollHeight;
+}
+</script></body>
+</html>
